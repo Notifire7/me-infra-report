@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Middle East Energy Infrastructure — Damage Assessment v2 | Apr 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c0f;
+  --surface: #111318;
+  --surface2: #181c22;
+  --border: #252a33;
+  --border2: #2e3544;
+  --text: #e8ecf2;
+  --text2: #8b97a8;
+  --text3: #5a6474;
+  --accent: #e84545;
+  --amber: #f0a500;
+  --green: #22c55e;
+  --blue: #3b82f6;
+  --cyan: #06b6d4;
+  --purple: #a855f7;
+  --teal: #5eead4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.6; }
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #0d1117 0%, #1a0808 60%, #0a0d11 100%);
+  border-bottom: 1px solid var(--border2);
+  padding: 36px 48px 28px;
+  position: relative; overflow: hidden;
+}
+.header::before {
+  content: ''; position: absolute; top: -80px; right: -80px;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(232,69,69,0.07) 0%, transparent 70%);
+}
+.live-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+  color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.live-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 1.4s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.header h1 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 6px; }
+.header h1 em { color: var(--accent); font-style: normal; }
+.header-sub { font-size: 12px; color: var(--text2); margin-bottom: 18px; }
+.meta-row { display: flex; gap: 20px; flex-wrap: wrap; }
+.meta-item { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--text3); letter-spacing: 0.07em; }
+.meta-item span { color: var(--text2); }
+
+/* ── DATA LEGEND ── */
+.legend-bar {
+  background: var(--surface2); border-bottom: 1px solid var(--border2);
+  padding: 10px 48px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+}
+.legend-title { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-right: 8px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--text2); }
+.src-tag { display: inline-flex; align-items: center; gap: 3px; font-family: 'IBM Plex Mono', monospace; font-size: 8px; padding: 2px 6px; border-radius: 2px; white-space: nowrap; font-weight: 600; }
+.src-confirmed { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+.src-estimated { background: rgba(240,165,0,0.1); color: var(--amber); border: 1px solid rgba(240,165,0,0.25); }
+.src-pdf { background: rgba(59,130,246,0.1); color: var(--blue); border: 1px solid rgba(59,130,246,0.25); }
+
+/* ── KPI BAR ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border2); }
+.kpi-card { background: var(--surface); padding: 18px 22px; position: relative; }
+.kpi-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+.kc-red::after { background: var(--accent); }
+.kc-amber::after { background: var(--amber); }
+.kc-green::after { background: var(--green); }
+.kc-blue::after { background: var(--blue); }
+.kc-purple::after { background: var(--purple); }
+.kpi-label { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: var(--text3); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+.kpi-val { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: #fff; line-height: 1; }
+.kpi-unit { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--text3); margin-top: 2px; }
+.kpi-src { font-size: 9px; margin-top: 5px; }
+.kpi-src a { color: var(--text3); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 8px; }
+.kpi-src a:hover { color: var(--cyan); }
+
+/* ── MAIN ── */
+.main { max-width: 1440px; margin: 0 auto; padding: 28px 48px 80px; }
+
+/* ── SECTION ── */
+.sec-hdr { display: flex; align-items: center; gap: 12px; margin: 36px 0 14px; }
+.sec-hdr h2 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; }
+.sec-tag { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: var(--text3); letter-spacing: 0.13em; text-transform: uppercase; padding: 2px 7px; border: 1px solid var(--border2); border-radius: 2px; }
+
+/* ── TABLE ── */
+.tbl { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+.tbl th {
+  font-family: 'IBM Plex Mono', monospace; font-size: 8px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text3); text-align: left;
+  padding: 8px 12px; border-bottom: 1px solid var(--border2);
+  background: var(--surface); white-space: nowrap;
+}
+.tbl td { padding: 11px 12px; border-bottom: 1px solid rgba(37,42,51,0.5); vertical-align: top; font-size: 12px; color: var(--text2); }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: rgba(255,255,255,0.015); }
+
+/* group divider */
+.grp td {
+  background: var(--surface2) !important; font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px; letter-spacing: 0.13em; text-transform: uppercase;
+  color: var(--text3) !important; padding: 5px 12px !important;
+  border-top: 1px solid var(--border2) !important; border-bottom: 1px solid var(--border2) !important;
+}
+.grp:hover td { background: var(--surface2) !important; }
+
+.fac-name { font-weight: 600; color: var(--text); font-size: 12px; margin-bottom: 2px; }
+.fac-sub { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--text3); }
+
+/* severity badges */
+.sev { display: inline-flex; align-items: center; gap: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 2px; white-space: nowrap; }
+.s-crit { background: rgba(232,69,69,0.12); color: var(--accent); border: 1px solid rgba(232,69,69,0.28); }
+.s-high { background: rgba(240,165,0,0.12); color: var(--amber); border: 1px solid rgba(240,165,0,0.28); }
+.s-mod  { background: rgba(59,130,246,0.12); color: var(--blue);  border: 1px solid rgba(59,130,246,0.28); }
+.s-rest { background: rgba(94,234,212,0.08); color: var(--teal);  border: 1px solid rgba(94,234,212,0.2); }
+
+.vol { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #fff; font-weight: 600; }
+.vol-u { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--text3); }
+
+/* recovery cell */
+.rec-box { }
+.rec-time { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.rec-c { color: var(--accent); }
+.rec-h { color: var(--amber); }
+.rec-m { color: var(--blue); }
+.rec-r { color: var(--teal); }
+.rec-basis { font-size: 10px; color: var(--text3); line-height: 1.5; margin-top: 3px; }
+.rec-basis a { color: var(--cyan); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 9px; }
+.rec-basis a:hover { text-decoration: underline; }
+
+/* logic block */
+.logic-block {
+  margin-top: 5px; padding: 5px 8px; border-left: 2px solid var(--amber);
+  background: rgba(240,165,0,0.04); border-radius: 0 3px 3px 0;
+  font-size: 10px; color: #8b97a8; line-height: 1.5;
+}
+.logic-block strong { color: var(--amber); font-size: 9px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.05em; }
+
+/* source block */
+.src-block { margin-top: 4px; }
+.src-link { display: inline-block; margin-top: 3px; font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: var(--cyan); text-decoration: none; letter-spacing: 0.03em; }
+.src-link:hover { text-decoration: underline; }
+.src-label { font-size: 9px; color: var(--text3); }
+
+/* live box */
+.live-box { background: rgba(232,69,69,0.05); border: 1px solid rgba(232,69,69,0.22); border-radius: 5px; padding: 18px 22px; margin-bottom: 28px; display: flex; gap: 16px; }
+.live-body { font-size: 12px; color: var(--text2); line-height: 1.65; }
+.live-body strong { color: var(--text); }
+.live-body .r { color: var(--accent); font-weight: 600; }
+.live-body .a { color: var(--amber); font-weight: 600; }
+
+/* matrix */
+.matrix-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 28px; }
+.mc { border-radius: 5px; padding: 14px 16px; border: 1px solid var(--border2); }
+.mc-crit { background: rgba(232,69,69,0.06); border-color: rgba(232,69,69,0.18); }
+.mc-high { background: rgba(240,165,0,0.06); border-color: rgba(240,165,0,0.18); }
+.mc-mod  { background: rgba(59,130,246,0.06); border-color: rgba(59,130,246,0.18); }
+.mc-rest { background: rgba(94,234,212,0.04); border-color: rgba(94,234,212,0.14); }
+.mc-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.mc-crit .mc-lbl { color: var(--accent); }
+.mc-high .mc-lbl { color: var(--amber); }
+.mc-mod  .mc-lbl { color: var(--blue); }
+.mc-rest .mc-lbl { color: var(--teal); }
+.mc-time { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+.mc-items { font-size: 10px; color: var(--text2); line-height: 1.8; list-style: none; }
+.mc-items li::before { content: '— '; color: var(--text3); }
+.mc-items .src-link { display: inline; font-size: 8px; }
+
+/* footer */
+.report-footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); }
+.footer-title { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+.source-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.source-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 4px; padding: 12px 14px; }
+.source-card-title { font-size: 10px; color: var(--text); font-weight: 600; margin-bottom: 6px; }
+.source-card-links { font-size: 9px; line-height: 2; }
+.source-card-links a { color: var(--cyan); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 8px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.source-card-links a:hover { text-decoration: underline; }
+.disclaimer { font-size: 9px; color: var(--text3); line-height: 1.7; padding: 10px 14px; background: var(--surface2); border-radius: 4px; border-left: 3px solid var(--border2); }
+
+.txt { font-size: 12px; color: var(--text2); line-height: 1.65; }
+.txt strong { color: var(--text); }
+.txt .r { color: var(--accent); font-weight: 600; }
+.txt .a { color: var(--amber); font-weight: 600; }
+.txt .g { color: var(--green); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="live-badge"><div class="live-dot"></div>Intelligence Brief — Hedging Committee</div>
+  <h1>Middle East Energy Infrastructure<br><em>Damage Assessment & Recovery Outlook</em> — v2</h1>
+  <div class="header-sub">Revised: ระบุแหล่งอ้างอิง URL + แยก "sourced" vs "estimated" recovery time อย่างชัดเจน</div>
+  <div class="meta-row">
+    <div class="meta-item">BASE DOC: <span>AltView Tally, 27 Apr 2026 (PDF)</span></div>
+    <div class="meta-item">CROSS-REFERENCE: <span>IEA · Rystad · Bloomberg · Wood Mackenzie · QatarEnergy</span></div>
+    <div class="meta-item">CONFLICT START: <span>28 Feb 2026</span></div>
+    <div class="meta-item">REVISED: <span>30 Apr 2026</span></div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <span class="legend-title">Key สำหรับ Recovery Time:</span>
+  <div class="legend-item"><span class="src-tag src-confirmed">✓ SOURCED</span> มาจากแหล่งข่าว/analyst ที่อ้างได้ชัดเจน</div>
+  <div class="legend-item"><span class="src-tag src-estimated">~ ESTIMATED</span> ประเมินจาก damage type + historical precedent — มี logic อธิบาย</div>
+  <div class="legend-item"><span class="src-tag src-pdf">📄 PDF</span> ข้อมูลพื้นฐาน (facility, volume, date) มาจาก AltView PDF</div>
+</div>
+
+<!-- KPIs -->
+<div class="kpi-grid">
+  <div class="kpi-card kc-red">
+    <div class="kpi-label">Supply Loss — March 2026</div>
+    <div class="kpi-val">360</div>
+    <div class="kpi-unit">million barrels</div>
+    <div class="kpi-src"><span class="src-tag src-confirmed" style="font-size:7px">✓ IEA</span> <a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank">iea.org OMR Apr 2026 →</a></div>
+  </div>
+  <div class="kpi-card kc-amber">
+    <div class="kpi-label">Supply Loss — April (proj)</div>
+    <div class="kpi-val">440</div>
+    <div class="kpi-unit">million barrels</div>
+    <div class="kpi-src"><span class="src-tag src-confirmed" style="font-size:7px">✓ IEA</span> <a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank">iea.org OMR Apr 2026 →</a></div>
+  </div>
+  <div class="kpi-card kc-red">
+    <div class="kpi-label">Net Export Loss vs Pre-war</div>
+    <div class="kpi-val">&gt;13</div>
+    <div class="kpi-unit">mb/d (alt-route covers 7.2 mb/d)</div>
+    <div class="kpi-src"><span class="src-tag src-confirmed" style="font-size:7px">✓ IEA</span> <a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank">iea.org OMR Apr 2026 →</a></div>
+  </div>
+  <div class="kpi-card kc-amber">
+    <div class="kpi-label">Total Repair Cost Est.</div>
+    <div class="kpi-val">$25B+</div>
+    <div class="kpi-unit">USD and rising</div>
+    <div class="kpi-src"><span class="src-tag src-confirmed" style="font-size:7px">✓ Rystad</span> <a href="https://www.rystadenergy.com/news/middle-east-conflict-rebuild-energy-cost" target="_blank">rystadenergy.com Mar 25 →</a></div>
+  </div>
+  <div class="kpi-card kc-purple">
+    <div class="kpi-label">Qatar LNG Capacity Lost (Permanent)</div>
+    <div class="kpi-val">12.8</div>
+    <div class="kpi-unit">mtpa · 17% of Qatar exports</div>
+    <div class="kpi-src"><span class="src-tag src-confirmed" style="font-size:7px">✓ QatarEnergy CEO</span> <a href="https://www.bloomberg.com/news/articles/2026-03-19/iran-strike-damages-17-of-qatar-lng-for-3-5-years-reuters-says" target="_blank">bloomberg.com Mar 19 →</a></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LIVE STATUS -->
+  <div class="sec-hdr" style="margin-top:22px">
+    <h2>สถานการณ์ปัจจุบัน — 30 April 2026</h2>
+    <span class="sec-tag">Verified real-time</span>
+  </div>
+
+  <div class="live-box">
+    <div style="font-size:22px;flex-shrink:0">⚡</div>
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent);font-size:13px;margin-bottom:6px">Dual Blockade ยังมีผล — Hormuz ยังปิดจริง ณ วันนี้</div>
+      <div class="live-body">
+        แม้จะมี ceasefire (8 เม.ย.) และ Iran ประกาศเปิด Hormuz (17 เม.ย.) แต่ Billboard ในกรุงเตหะรานยังอ่านว่า <span class="r">"The Strait of Hormuz remains closed"</span> (AFP ภาพ 28 เม.ย.) · Iran reimposed full blockade 21 เม.ย. · US blockade บน Iranian ports ยังมีผลบังคับ · <strong>230 loaded oil tankers ยังติดอยู่ใน Gulf</strong> (ADNOC CEO, 9 เม.ย.) · Trump เพิ่งขยาย ceasefire แต่ Axios รายงานว่า "ไม่เกินไม่กี่วัน" · การเจรจา Pakistan-mediated ยังดำเนินต่อ
+        <br><span style="font-family:'IBM Plex Mono',monospace;font-size:8px;color:var(--text3)">Sources:
+          <a href="https://www.cbsnews.com/live-updates/iran-war-trump-strait-of-hormuz-iranian-offer-ceasefire-oil-gas-prices/" target="_blank" style="color:var(--cyan)">cbsnews.com →</a>
+          <a href="https://en.wikipedia.org/wiki/2026_Iran_war_ceasefire" target="_blank" style="color:var(--cyan)">Wikipedia ceasefire →</a>
+          <a href="https://www.aljazeera.com/news/2026/4/28/whats-in-irans-latest-proposal-and-how-has-the-us-responded" target="_blank" style="color:var(--cyan)">Al Jazeera 28 Apr →</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────── -->
+  <!-- SECTION 1: UPSTREAM PRODUCTION    -->
+  <!-- ────────────────────────────────── -->
+  <div class="sec-hdr">
+    <h2>1. Upstream Production Fields</h2>
+    <span class="sec-tag">Facility + Volume = PDF · Recovery = ดูแต่ละ cell</span>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th style="width:185px">Facility</th>
+        <th style="width:110px">Volume at Risk</th>
+        <th style="width:88px">Severity</th>
+        <th style="width:130px">Damage Type<br><span style="color:var(--border2);font-size:7px">(from PDF)</span></th>
+        <th>Current Status & Verification</th>
+        <th style="width:200px">Recovery Estimate</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- ── IRAN ── -->
+      <tr class="grp"><td colspan="6">🇮🇷 IRAN</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">South Pars (Phases 3–6+)<br>+ Assaluyeh Petrochem</div>
+          <div class="fac-sub">Iran · Offshore / Bushehr</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">725,000</div><div class="vol-u">b/d condensate at risk</div></td>
+        <td><span class="sev s-crit">🔴 Critical</span></td>
+        <td>Kinetic — Israeli strikes Mar 18. Phases 3-6 offline. Petrochemical complex Assaluyeh struck Apr 6.</td>
+        <td class="txt">
+          South Pars = world's largest gas field. Rystad ระบุเป็น "particularly concerning case". Iran ประกาศห้าม export เหล็ก (26 เม.ย.) — ชี้ว่า industrial disruption กว้างขวาง. ความเสียหายจริงยังประเมินไม่ครบ.
+          <div class="src-block">
+            <span class="src-label">Sources:</span><br>
+            <a href="https://www.rystadenergy.com/news/middle-east-conflict-rebuild-energy-cost" target="_blank" class="src-link">rystadenergy.com — "$25B rebuild" (Mar 25) →</a>
+            <a href="https://jpt.spe.org/25-billion-in-middle-east-war-damage-to-disrupt-energy-supply-chains-for-years" target="_blank" class="src-link">jpt.spe.org — Rystad supply chain analysis →</a>
+            <a href="https://www.cbsnews.com/live-updates/iran-war-trump-strait-of-hormuz-iranian-offer-ceasefire-oil-gas-prices/" target="_blank" class="src-link">cbsnews.com — Iran steel export ban Apr 26 →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-c">3 – 7+ ปี</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) Qatar Ras Laffan ซึ่งใช้ equipment type เดียวกัน (LNG gas turbine, heat exchangers) ถูก Rystad / Wood Mackenzie ประเมิน 3–5 ปี → South Pars ควรอยู่ใน range เดียวกันหรือนานกว่า (2) <strong>US sanctions block Western OEM</strong> — ต้องพึ่ง Chinese/Russian contractors แทน ซึ่ง track record ช้ากว่าและมี capacity จำกัด (3) ความเสียหายที่แท้จริงยังไม่ได้รับการประเมินอิสระ — อาจมากกว่าที่รายงาน (4) Iran ไม่มี domestic LNG turbine manufacturing → lead time ยาวกว่า Qatar
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Lavan Refinery</div>
+          <div class="fac-sub">Iran · Lavan Island</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">150,000</div><div class="vol-u">b/d</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td>Kinetic — struck Apr 8, taken offline</td>
+        <td class="txt">
+          Iran รายงานว่าจะ restart ภายใน Apr 22 แต่ไม่มีการยืนยันอิสระ. Lavan เป็น refinery เล็กของ Iran สำหรับ condensate processing. Export ทุก route ยังติด blockade.
+          <div class="src-block">
+            <span class="src-label">Source: PDF (AltView) — ไม่มีแหล่งอิสระยืนยัน restart</span>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">1 – 4 เดือน</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) Struck Apr 8 → Iran อ้าง restart Apr 22 แต่ยังไม่ verified (2) Lavan เป็น refinery ขนาดเล็ก (150K b/d) — ไม่ซับซ้อนเท่า Ras Laffan (3) Precedent: Abqaiq Saudi (2019) refinery fire ขนาดใหญ่กว่า restart ใน 2-3 สัปดาห์ แต่ Iran มีข้อจำกัดด้าน spare parts เพราะ sanctions (4) Range넓 เพราะ ยังไม่ทราบ extent of damage ที่แท้จริง
+          </div>
+        </td>
+      </tr>
+
+      <!-- ── IRAQ ── -->
+      <tr class="grp"><td colspan="6">🇮🇶 IRAQ</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Rumaila (North + South)</div>
+          <div class="fac-sub">Iraq · Basra Province</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">~1,200,000</div><div class="vol-u">b/d combined</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td>Precautionary + Storage full (Hormuz) + Drone strikes</td>
+        <td class="txt">
+          IEA ยืนยันชัดว่า southern Iraq shutdown หลักเป็นเพราะ <strong>storage เต็มและ tanker ออก Hormuz ไม่ได้</strong> ไม่ใช่ kinetic damage. Iraq southern production ลด 70% ภายใน 10 วัน (4.3 → 1.3 mb/d by Mar 8). Iraq ส่ง oil ผ่าน Ceyhan pipeline (Kirkuk-Ceyhan, Turkey) ได้บางส่วน.
+          <div class="src-block">
+            <a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank" class="src-link">iea.org OMR Apr 2026 — "storage full" as primary cause →</a>
+            <a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" target="_blank" class="src-link">Wikipedia Hormuz crisis — Iraq shutdown context →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">2 – 4 สัปดาห์<br><span style="font-size:10px;font-weight:400">หลัง Hormuz เปิด</span></div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) IEA ระบุ damage type คือ "storage full + logistics" ไม่ใช่ kinetic → field infrastructure ยังสมบูรณ์ (2) Historical precedent: Iraq southern fields เคย restart ได้ภายใน 2-3 สัปดาห์หลัง disruption ทุกครั้งที่ไม่มี physical damage (3) Rumaila operator (BP/Basra Oil Co) มี readiness สูง (4) ตัวแปรเดียวคือ Hormuz กับ logistics chain กลับมาเมื่อไหร่
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">West Qurna 1 & 2</div>
+          <div class="fac-sub">Iraq · Basra</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">~480,000</div><div class="vol-u">b/d</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td>Precautionary — Storage full (Hormuz blockage)</td>
+        <td class="txt">
+          IEA ยืนยันเป็น "storage capacity full / suspended" ไม่มีรายงาน kinetic damage. Operated by ExxonMobil (WQ1) และ TotalEnergies + Basra Oil Co (WQ2).
+          <div class="src-block">
+            <a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank" class="src-link">iea.org OMR Apr 2026 →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">2 – 4 สัปดาห์<br><span style="font-size:10px;font-weight:400">หลัง Hormuz เปิด</span></div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> เหมือน Rumaila — ไม่มี physical damage → restart ตาม logistics chain. WQ1/WQ2 เป็น supergiant fields ที่ต้องการแค่ storage outlet กลับมา.
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Majnoon</div>
+          <div class="fac-sub">Iraq · Basra</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">240,000 – 325,000</div><div class="vol-u">b/d</div></td>
+        <td><span class="sev s-mod">🔵 Moderate</span></td>
+        <td>Mixed: Storage + Drone (comm tower, office space Mar 11, 16 — minor) · Mar 28 drone no damage</td>
+        <td class="txt">
+          Bloomberg ยืนยัน drone strikes จริง แต่ damage น้อย (comm tower, office). Mar 28 "drone crashed without damage". Operational disruption มาจาก cascade southern Iraq shutdown มากกว่า kinetic.
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — ME infrastructure damage list →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-m">1 – 3 สัปดาห์<br><span style="font-size:10px;font-weight:400">หลัง Hormuz เปิด</span></div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> Drone damage ถูก classify เป็น "minor" ใน PDF เอง (comm tower, office ไม่ใช่ processing equipment). Communication equipment ทดแทนได้เร็ว. Field สามารถ operate แบบ manual + satellite ชั่วคราว.
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Zubair</div>
+          <div class="fac-sub">Iraq · Basra (Eni-operated)</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">440,000</div><div class="vol-u">b/d offline</div></td>
+        <td><span class="sev s-mod">🔵 Moderate</span></td>
+        <td>Operational cut — Iraq requested Eni cut เพิ่ม 70 kb/d (storage)</td>
+        <td class="txt">
+          ไม่มี kinetic damage — เป็น request จาก Iraq gov ให้ Eni cut เพราะ storage เต็ม. Output ลงมาที่ ~260 kb/d จาก 330 kb/d. Eni ยังคง operate.
+          <div class="src-block">
+            <span class="src-label">Source: PDF (AltView) — Eni confirmed Iraq request per industry reporting</span>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-m">1 – 2 สัปดาห์<br><span style="font-size:10px;font-weight:400">หลัง Hormuz เปิด</span></div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> เป็น volume cut ตาม government request ไม่ใช่ damage → กลับมาแค่ต้อง reverse the instruction. Eni มี full operational capability อยู่แล้ว.
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Kurdistan Fields<br>(Shaikan, Atrush, Sarsang, Tawke, Peshkabir)</div>
+          <div class="fac-sub">Iraq · KRI</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">~200,000</div><div class="vol-u">b/d</div></td>
+        <td><span class="sev s-mod">🔵 Moderate</span></td>
+        <td>Precautionary Mar 3 + Drone strike Sarsang Apr 1 (30-50K b/d affected)</td>
+        <td class="txt">
+          Kirkuk-Ceyhan pipeline (ผ่าน Turkey สู่ Mediterranean) เป็น alternative route ที่ยังใช้งานได้ — Kurdistan มี bypass Hormuz. Sarsang drone strike ยืนยันผ่าน Iraq Oil Ministry.
+          <div class="src-block">
+            <a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" target="_blank" class="src-link">Wikipedia Hormuz crisis — Ceyhan pipeline alternative route →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-m">2 – 6 สัปดาห์</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) ส่วนใหญ่ precautionary → restart ได้เร็ว (2) Sarsang drone damage — PDF บอก "30-50K b/d, causing damage and operational interruption" ซึ่งค่อนข้าง moderate → ใช้เวลาซ่อมบ้างแต่ไม่นาน (3) Ceyhan route ยังเปิด = Kurdistan มี outlet ไม่ต้องรอ Hormuz เต็มๆ
+          </div>
+        </td>
+      </tr>
+
+      <!-- ── KUWAIT ── -->
+      <tr class="grp"><td colspan="6">🇰🇼 KUWAIT</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Kuwait National Production<br>+ KPC HQ (Shuwaikh)</div>
+          <div class="fac-sub">Kuwait</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">~500,000</div><div class="vol-u">b/d (status unclear)<br>pre-war: 2.6 mb/d</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td>Force Majeure Mar 7 + KPC HQ drone strike Apr 5 (admin paralysis)</td>
+        <td class="txt">
+          KPC HQ ถูก Iranian drone Apr 5 — "paralyzing country's energy command center" ตาม Bloomberg. Kuwait declared force majeure Mar 7. Mina Al-Ahmadi refinery โดน drone หลายรอบ (ดู Refining section).
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — Kuwait KPC HQ strike →</a>
+            <a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" target="_blank" class="src-link">Wikipedia Hormuz crisis — Kuwait force majeure →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">1 – 3 เดือน</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) KPC HQ strike คือ admin/management disruption ไม่ใช่ production infrastructure → แต่ต้องใช้เวลา rebuild command structure (2) Refinery damage เพิ่มเติม (ดู Section 2) (3) Kuwait มี moderate domestic EPC capability ตาม Rystad framework (4) Timeline ยาวกว่า Iraq เพราะมี kinetic damage จริงบางส่วน ไม่ใช่แค่ logistics
+          </div>
+        </td>
+      </tr>
+
+      <!-- ── SAUDI ARABIA ── -->
+      <tr class="grp"><td colspan="6">🇸🇦 SAUDI ARABIA</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Safaniya + Marjan + Zuluf + Abu Safa</div>
+          <div class="fac-sub">Saudi Arabia · Offshore East</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">~2,000,000 – 2,500,000</div><div class="vol-u">b/d combined</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td>Precautionary shutdowns Mar 9-10 (Iranian missile/drone threat)</td>
+        <td class="txt">
+          Bloomberg ยืนยัน shutdown แต่เป็น precautionary ไม่ใช่ kinetic damage โดยตรง. Saudi production cut ~20% (10→8 mb/d by Mar 13). ส่วนหนึ่งกลับมาแล้วผ่าน East-West pipeline → Yanbu. Shaybah (1 mb/d): multiple drone attacks แต่ <strong>no damage confirmed</strong>.
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — Saudi Shaybah "no damage reported" →</a>
+            <a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" target="_blank" class="src-link">Wikipedia — Saudi 20% production cut →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">1 – 2 เดือน</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) ส่วนใหญ่ precautionary = ไม่มี kinetic damage = restart ได้เร็วหลัง security situation ดีขึ้น (2) Saudi Aramco แสดงให้เห็น rapid restart capability ชัดเจนจาก Ras Tanura + East-West pipeline (ทั้งคู่ restart ใน &lt;4 วัน) → เป็น benchmark (3) Timeline ยาวกว่า Iraq เพราะต้องรอ security assessment ก่อนที่จะ resume offshore operations
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Manifa</div>
+          <div class="fac-sub">Saudi Arabia</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">300,000</div><div class="vol-u">b/d reduced</div></td>
+        <td><span class="sev s-rest">✅ Restored</span></td>
+        <td>Struck Apr 7-8 → Restored Apr 12</td>
+        <td class="txt">
+          Saudi Ministry of Energy ยืนยัน restored Apr 12. Bloomberg และ Saudi Press Agency confirm.
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — "Manifa production facility: reduction of about 300,000 b/d" →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-r">✅ Restored Apr 12</div>
+          <span class="src-tag src-confirmed">✓ Sourced</span>
+          <div class="rec-basis">Saudi MoE ยืนยันผ่าน Saudi Press Agency (Apr 12). Cited in Bloomberg / Insurance Journal.</div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Khurais</div>
+          <div class="fac-sub">Saudi Arabia</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">300,000</div><div class="vol-u">b/d cut</div></td>
+        <td><span class="sev s-mod">🔵 Moderate</span></td>
+        <td>Struck Apr 7-8 — "Repairs ongoing, full restart likely within days" (ณ Apr 9)</td>
+        <td class="txt">
+          Bloomberg / Saudi Press Agency confirm strike. ข้อความ "within days" มาจาก Apr 9 — ยังไม่มี independent confirmation ว่า fully restored แล้ว (ณ Apr 30).
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — Khurais "reduction of 300,000 b/d" →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-m">~1 – 3 สัปดาห์<br><span style="font-size:10px;font-weight:400">คาดว่า restored แล้ว ณ วันนี้</span></div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> PDF เองระบุ "full restart likely within days" (Apr 9). Khurais เป็น onshore field — ซ่อมง่ายกว่า offshore. Aramco มี full maintenance team on-site ตลอด (ดู Ras Tanura precedent). ประเมินว่า restored แล้วภายใน Apr 2026 แต่ยังไม่มีการยืนยันสาธารณะ
+          </div>
+        </td>
+      </tr>
+
+      <!-- ── UAE ── -->
+      <tr class="grp"><td colspan="6">🇦🇪 UAE</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">ADNOC Offshore</div>
+          <div class="fac-sub">UAE</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">Up to 2,000,000</div><div class="vol-u">b/d</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td>Precautionary + Security halts. Mar 16 UAE output halved.</td>
+        <td class="txt">
+          IEA ยืนยัน UAE output halved (Mar 16). UAE มี alternative route ผ่าน Abu Dhabi Crude Oil Pipeline (ADCOP) → Fujairah เพิ่มขึ้นแล้ว. IEA ระบุ alternative routes รวม 7.2 mb/d (vs &lt;4 mb/d ก่อนสงคราม) — UAE/Fujairah เป็นส่วนสำคัญ. Bab field: missiles intercepted, <strong>no confirmed disruption</strong>.
+          <div class="src-block">
+            <a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank" class="src-link">iea.org OMR Apr 2026 — alternative route 7.2 mb/d →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">1 – 2 เดือน<br><span style="font-size:10px;font-weight:400">Partial recovery แล้ว (Fujairah)</span></div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) ส่วนใหญ่ precautionary — Fujairah route ซึ่งนอก Hormuz ยังใช้ได้และเพิ่ม throughput แล้ว (2) UAE มี strong domestic EPC capability (3) Full recovery ขึ้นอยู่กับ security situation มากกว่า physical damage (4) ADCOP pipeline → Fujairah = bypass สมบูรณ์แบบ → ไม่ต้องรอ Hormuz
+          </div>
+        </td>
+      </tr>
+
+      <!-- ── QATAR ── -->
+      <tr class="grp"><td colspan="6">🇶🇦 QATAR</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">North Field + Al Shaheen + Dukhan<br>+ Condensate</div>
+          <div class="fac-sub">Qatar</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">~750,000</div><div class="vol-u">b/d condensate</div></td>
+        <td><span class="sev s-crit">🔴 Critical</span></td>
+        <td>Kinetic + Force Majeure on all exports Mar 2</td>
+        <td class="txt">
+          North Field (world's largest gas reservoir) shut down Mar 2 หลัง Ras Laffan strikes. Force majeure ทั้งหมด. Qatar ไม่อยู่ใน Iran "friendly" list → LNG tankers ผ่าน Hormuz ไม่ได้ (Rasheeda + Al Daayen abort Apr 6). ~80% ของ Qatari LNG ไป Asia — China, S.Korea, India, Pakistan.
+          <div class="src-block">
+            <a href="https://www.aljazeera.com/news/2026/3/2/qatarenergy-worlds-largest-lng-firm-halts-production-after-iran-attacks" target="_blank" class="src-link">Al Jazeera — QatarEnergy halts LNG production (Mar 2) →</a>
+            <a href="https://www.thenationalnews.com/business/energy/2026/04/09/months-expected-until-qatars-ras-laffan-lng-site-resumes-full-operations/" target="_blank" class="src-link">The National — Ras Laffan not fully online before Aug →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-c">6 – 18 เดือน<br><span style="font-size:10px;font-weight:400">(สำหรับ condensate + operable trains)</span></div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) Wood Mackenzie ระบุ "operable 12 trains จะ restart ไม่ก่อน end-August" = sourced lower bound (2) Condensate recovery ขึ้นกับ North Field gas restart ซึ่งขึ้นกับ Ras Laffan facility (3) 14 LNG tankers ยังติดอยู่ใน Gulf → logistics เพิ่มเติมถึงแม้ facility จะ ready (4) Trains 4&6 = 3-5 ปี ตาม QatarEnergy CEO (sourced — ดู Refining section)
+          </div>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <!-- ────────────────────────────────── -->
+  <!-- SECTION 2: REFINING               -->
+  <!-- ────────────────────────────────── -->
+  <div class="sec-hdr">
+    <h2>2. Refining & Processing — Middle East + Asia</h2>
+    <span class="sec-tag">ดูแต่ละ cell สำหรับ source vs estimated</span>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th style="width:185px">Facility</th>
+        <th style="width:110px">Capacity</th>
+        <th style="width:88px">Severity</th>
+        <th>Status & Verification</th>
+        <th style="width:200px">Recovery Estimate</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr class="grp"><td colspan="5">🇶🇦 QATAR — ผลกระทบรุนแรงที่สุดในโลก</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Ras Laffan LNG (Trains 4 & 6)</div>
+          <div class="fac-sub">Qatar · QatarEnergy</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">12.8 mtpa</div><div class="vol-u">= 17% ของ Qatar LNG</div></td>
+        <td><span class="sev s-crit">🔴 Critical</span></td>
+        <td class="txt">
+          <strong>Trains 4 & 6 destroyed</strong> ใน Iranian strikes. Wood Mackenzie ระบุ South site ลดจาก 36→24 mtpa. North site (41 mtpa) satellite imagery ยังมี heat signature — อาจ restart ได้เร็วกว่า. Force majeure บน China, S.Korea, Italy, Belgium. Lost annual revenue ~$20B.
+          <div class="src-block">
+            <a href="https://www.bloomberg.com/news/articles/2026-03-19/iran-strike-damages-17-of-qatar-lng-for-3-5-years-reuters-says" target="_blank" class="src-link">bloomberg.com — CEO: "3-5 years" (Mar 19) →</a>
+            <a href="https://naturalgasintel.com/news/qatarenergy-says-damage-at-lng-facilities-could-take-years-to-repair-upending-supply-outlook/" target="_blank" class="src-link">naturalgasintel.com — CEO to Reuters: 17% capacity, 3-5 yrs →</a>
+            <a href="https://www.thenationalnews.com/business/energy/2026/04/09/months-expected-until-qatars-ras-laffan-lng-site-resumes-full-operations/" target="_blank" class="src-link">thenationalnews.com — Wood Mackenzie: "not fully online before Aug" →</a>
+            <a href="https://www.aljazeera.com/news/2026/3/24/qatarenergy-declares-force-majeure-on-some-lng-contracts" target="_blank" class="src-link">Al Jazeera — Force majeure declaration →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-c">Trains 4&6: 3 – 5 ปี<br>Operable trains: &gt; Aug 2026</div>
+          <span class="src-tag src-confirmed">✓ Sourced — Multiple</span>
+          <div class="rec-basis">
+            CEO Saad al-Kaabi ยืนยันกับ Reuters โดยตรง (Mar 19, 2026): <em>"three to five years to repair"</em>. Wood Mackenzie (Apr 9): operable trains "before end of August". ข้อจำกัดหลักคือ <strong>LNG gas turbine OEM backlog 2-4 ปี</strong> (GE, Siemens, Baker Hughes เข้า 2026 ด้วย order books เต็มจาก data center demand).
+            <br><a href="https://jpt.spe.org/25-billion-in-middle-east-war-damage-to-disrupt-energy-supply-chains-for-years" target="_blank" class="src-link">jpt.spe.org — Rystad: turbine OEM backlog 2-4 yrs →</a>
+            <a href="https://discoveryalert.com.au/strait-hormuz-lng-supply-loss-qatar-uae-2026-crisis/" target="_blank" class="src-link">discoveryalert.com — IEA: 120 bcm cumulative loss to 2030 →</a>
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Pearl GTL (Ras Laffan)</div>
+          <div class="fac-sub">Qatar · QatarEnergy / Shell JV</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">~140,000</div><div class="vol-u">b/d GTL products</div></td>
+        <td><span class="sev s-crit">🔴 Critical</span></td>
+        <td class="txt">
+          World's largest GTL plant. Struck Mar 18-19. QatarEnergy ระบุ "full repairs require one year" (Mar 20). ผลิต naphtha, kerosene, gasoil, LPG จาก NG.
+          <div class="src-block">
+            <a href="https://www.aljazeera.com/news/2026/3/24/qatarenergy-declares-force-majeure-on-some-lng-contracts" target="_blank" class="src-link">Al Jazeera — Pearl GTL damage context →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-c">~1 ปี</div>
+          <span class="src-tag src-confirmed">✓ Sourced</span>
+          <div class="rec-basis">QatarEnergy ระบุ "full repairs require one year" ตรงๆ (Mar 20, 2026). อย่างไรก็ตาม ขึ้นอยู่กับว่า North Field gas feedstock กลับมาเมื่อไหร่.</div>
+        </td>
+      </tr>
+
+      <tr class="grp"><td colspan="5">🇸🇦 SAUDI ARABIA — Rapid Restart Capability Demonstrated</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Ras Tanura</div>
+          <div class="fac-sub">Saudi Arabia · Largest ME refinery</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">550,000</div><div class="vol-u">b/d</div></td>
+        <td><span class="sev s-rest">✅ Restarted</span></td>
+        <td class="txt">
+          Struck Mar 2 → <strong>Restarted Mar 13</strong>. Struck again Apr 7-8 (status unclear). Aramco มี maintenance teams on-site อยู่แล้วสำหรับ planned turnaround — ทำให้ restart เร็วมาก (Rystad ใช้เป็น case study).
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — "Ras Tanura has since been restarted" →</a>
+            <a href="https://www.rystadenergy.com/news/middle-east-conflict-rebuild-energy-cost" target="_blank" class="src-link">rystadenergy.com — Ras Tanura rapid restart case study →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-r">✅ Restarted Mar 13<br><span style="font-size:10px;font-weight:400">Apr 7-8 strike — unknown</span></div>
+          <span class="src-tag src-confirmed">✓ Sourced (Mar restart)</span>
+          <div class="rec-basis">Bloomberg / InsuranceJournal confirm Mar 13 restart. Apr 7-8 strike ยืนยันผ่าน Saudi Press Agency แต่ยังไม่มี confirmation สถานะ ณ วันนี้</div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">East-West Pipeline (Petroline)</div>
+          <div class="fac-sub">Saudi Arabia · 1,200 km → Yanbu</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">7,000,000</div><div class="vol-u">b/d capacity</div></td>
+        <td><span class="sev s-rest">✅ Restored</span></td>
+        <td class="txt">
+          Pumping station struck Apr 8. <strong>Pipeline operations fully restored Apr 12</strong> (Saudi Press Agency). Pipeline นี้คือ Hormuz bypass หลักของ Saudi — IEA ระบุว่าเป็นส่วนสำคัญของ alternative routes 7.2 mb/d.
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — "Pipeline operations fully restored (April 12)" →</a>
+            <a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank" class="src-link">iea.org OMR — Yanbu / alternative routes context →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-r">✅ Restored Apr 12</div>
+          <span class="src-tag src-confirmed">✓ Sourced</span>
+          <div class="rec-basis">PDF (AltView) ระบุตรงๆ: "Pipeline operations fully restored (April 12)" — ยืนยันโดย Bloomberg / InsuranceJournal</div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">SATORP (Jubail) + Riyadh Refinery</div>
+          <div class="fac-sub">Saudi Arabia · Aramco/TotalEnergies JV</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">465,000 + 120,000</div><div class="vol-u">b/d at risk</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td class="txt">
+          SATORP: drone strikes damaged "one processing train" Apr 7-8. Riyadh refinery struck Apr 7-8. Saudi MoE confirm ผ่าน Saudi Press Agency Apr 9. ยังไม่มี independent confirmation ว่า restored แล้ว.
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — "SATORP units halted", "Riyadh refinery struck" →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">1 – 3 เดือน</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) "Processing train" damage — ใน refinery context นี้คือ CDU/VDU หรือ cracker ที่เสียหาย ซึ่งปกติใช้เวลา 4-12 สัปดาห์ในการ repair/replace ขึ้นอยู่กับ extent (2) Aramco มี strong maintenance capability → ที่ต่ำสุดของ range (3) Riyadh refinery เล็กกว่า (120K b/d) → น่าจะ repair ได้เร็วกว่า (4) ไม่มีข้อมูล damage extent จาก Apr 9 statement
+          </div>
+        </td>
+      </tr>
+
+      <tr class="grp"><td colspan="5">🇰🇼 KUWAIT — Multiple Refinery Strikes</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Mina Al-Ahmadi + Mina Abdullah + Al-Zour</div>
+          <div class="fac-sub">Kuwait · 3 refineries</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">346K + 226K + 308K</div><div class="vol-u">b/d = ~880K b/d combined</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td class="txt">
+          Mina Al-Ahmadi: drone strikes Mar 2-5, 19, 20, Apr 3 — ไฟหลายครั้ง. Mina Abdullah: 50% capacity. Al-Zour: 50% capacity. ทั้งสามโรงงาน partial halt. KPC HQ (Shuwaikh) ถูก drone strike Apr 5 ทำให้ admin shutdown กระทบ coordination.
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — Kuwait refineries status →</a>
+            <a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" target="_blank" class="src-link">Wikipedia — Kuwait force majeure, KPC context →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">2 – 4 เดือน</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) Mina Al-Ahmadi โดน drone ซ้ำหลายรอบ = accumulation of damage มากกว่า one-time hit → ต้องประเมิน total damage ก่อน (2) Storage tank fire precedent: โดยทั่วไปใช้เวลา 6-12 สัปดาห์ในการ extinguish + assess + repair (3) Kuwait มี moderate domestic EPC (ต่ำกว่า Saudi) → timeline ยาวกว่า Aramco (4) KPC admin paralysis เพิ่มเวลา restart → ต้องรอ management chain กลับมาก่อน
+          </div>
+        </td>
+      </tr>
+
+      <tr class="grp"><td colspan="5">🇧🇭 BAHRAIN</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Sitra (Bapco) + GPIC</div>
+          <div class="fac-sub">Bahrain</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">~405,000</div><div class="vol-u">b/d + fertilizer/petrochem</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td class="txt">
+          Iranian missile Mar 5 + Mar 9 + drone storage tank Apr 5. GPIC (fertilizer/petrochem) struck Apr 5. Bapco declared force majeure.
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — Bapco Energies "400,000 b/d plant damaged" →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">2 – 5 เดือน</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) Missile strike + storage tank fire — precedent จาก similar incidents: Buncefield UK (2005) ใช้เวลา ~3 เดือน, Texas City (2005) ใช้เวลา 6-12 เดือน → ขึ้นอยู่กับ damage extent (2) Bahrain มี limited domestic EPC → ต้องพึ่ง Saudi/UAE contractors (3) GPIC petrochem — specialty equipment อาจมี lead time ยาวกว่า refinery equipment
+          </div>
+        </td>
+      </tr>
+
+      <tr class="grp"><td colspan="5">🇦🇪 UAE</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Ruwais 1/2 + FRCL Fujairah + Jebel Ali</div>
+          <div class="fac-sub">UAE · ADNOC</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">480K + 80K + ~210K</div><div class="vol-u">b/d</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td class="txt">
+          Ruwais West halted, East cutting 10-20% (drone strikes). Fujairah hub periodically shut. Jebel Ali halted 48 ชม. (DP World precautionary). Fujairah resumed Mar 14 (reduced capacity).
+          <div class="src-block">
+            <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com — UAE infrastructure status →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">1 – 3 เดือน</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) Fujairah port resumed Mar 14 = ตัวอย่างที่ UAE สามารถ restart ได้เร็วมาก (2) Ruwais ถูก drone debris ไม่ใช่ direct missile → damage น้อยกว่า Qatar/Kuwait (3) UAE มี strong domestic EPC และ international contractor access (4) Fujairah เป็น strategic priority ของ UAE → expedited repair
+          </div>
+        </td>
+      </tr>
+
+      <tr class="grp"><td colspan="5">🌏 ASIA — Cascade Supply Disruption</td></tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Japan All Refineries</div>
+          <div class="fac-sub">Japan · 95% ME crude dependent</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">–360 kb/d</div><div class="vol-u">Mar vs Feb (–12ppt util.)</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td class="txt">
+          Japanese refiners ขอ release stock reserves. IEA ยืนยัน crude runs ลด 360 kb/d. Mitsubishi, Mitsui ขาด naphtha feedstock. Idemitsu Maru ผ่าน Hormuz ได้ Apr 17 (coordinate กับ Iran) — แสดงว่ามีทางเจรจา case-by-case.
+          <div class="src-block">
+            <a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank" class="src-link">iea.org OMR Apr 2026 — Asia refinery run cuts →</a>
+            <a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" target="_blank" class="src-link">Wikipedia — Japan refiners context, Idemitsu Maru →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">3 – 6 เดือน</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) Japan มี strategic petroleum reserves ประมาณ 90 วัน ตาม IEA obligation → บาง buffer ก่อนที่จะต้อง cut runs เพิ่ม (2) ไม่มี physical damage — recovery ขึ้นอยู่กับ crude supply normalization เมื่อ Hormuz เปิด (3) Japan เริ่มหา alternative crude sources แล้ว (Americas, Africa) แต่ logistics ใช้เวลา 2-3 เดือนในการ ramp up (4) Idemitsu precedent = ถ้า ships สามารถ negotiate Iran ผ่านได้ → timeline สั้นลงได้
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Singapore Refineries<br>(SRC 285kb/d + ExxonMobil 592kb/d + PCS cracker)</div>
+          <div class="fac-sub">Singapore · Regional Hub</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">60 – 75%</div><div class="vol-u">utilization (ลดจาก 75-80%)</div></td>
+        <td><span class="sev s-high">🟠 High</span></td>
+        <td class="txt">
+          PCS (steam cracker) force majeure. Aster Chemicals 50%. Multiple force majeures ใน petrochemical chain. Singapore เป็น HSFO trading hub — ถ้า refinery runs ลดอาจกระทบ HSFO availability ใน region.
+          <div class="src-block">
+            <a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank" class="src-link">iea.org OMR — Asia petrochem chain disruption →</a>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-h">2 – 4 เดือน</div>
+          <span class="src-tag src-estimated">~ Estimated</span>
+          <div class="logic-block">
+            <strong>Logic :</strong> (1) ไม่มี physical damage — เป็น cascade feedstock disruption (2) Singapore เป็น hub ที่มี diverse crude sourcing — สามารถ switch feedstock ได้เร็วกว่า Japan (3) PCS force majeure = upstream issue ที่แก้ได้เมื่อ ME feedstock กลับมา (4) Historical precedent: Singapore refineries มีความยืดหยุ่นสูง — เคย adapt จาก ME sanctions หลายรอบแล้ว
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="fac-name">Thailand — Thai Oil Sriracha</div>
+          <div class="fac-sub">Thailand · 450 kb/d</div>
+          <span class="src-tag src-pdf">📄 PDF</span>
+        </td>
+        <td><div class="vol">102%</div><div class="vol-u">utilization (April)</div></td>
+        <td><span class="sev s-rest">✅ Operating / Outperformer</span></td>
+        <td class="txt">
+          Running normally + plan เพิ่มเป็น 102% utilization ใน April ด้วย West Africa + US alternative crude. SCG Rayong Olefins shutdown FM แต่ feedstock ไป Map Ta Phut/Long Son.
+          <div class="src-block">
+            <span class="src-label">Source: PDF (AltView) — "running normally... West Africa and US will allow refinery to run at 102%"</span>
+          </div>
+        </td>
+        <td class="rec-box">
+          <div class="rec-time rec-r">✅ ปกติ / No recovery needed</div>
+          <span class="src-tag src-pdf">📄 PDF stated</span>
+          <div class="rec-basis">Thai Oil ระบุตรงใน PDF ว่า running normally และ plan run 102% ใน April. ไม่มี kinetic damage.</div>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <!-- RECOVERY MATRIX -->
+  <div class="sec-hdr">
+    <h2>3. Summary Recovery Matrix</h2>
+  </div>
+  <div class="matrix-grid">
+    <div class="mc mc-crit">
+      <div class="mc-lbl">🔴 Critical — Multi-Year</div>
+      <div class="mc-time">3 – 7 ปี</div>
+      <ul class="mc-items">
+        <li>Qatar Ras Laffan Train 4&6<br><span style="font-size:9px;color:var(--green)">✓ QatarEnergy CEO confirmed</span><br><a href="https://naturalgasintel.com/news/qatarenergy-says-damage-at-lng-facilities-could-take-years-to-repair-upending-supply-outlook/" target="_blank" class="src-link">naturalgasintel.com →</a></li>
+        <li>Iran South Pars<br><span style="font-size:9px;color:var(--amber)">~ Est. (Rystad framework + sanctions logic)</span></li>
+        <li>Qatar Pearl GTL (~1 yr)<br><span style="font-size:9px;color:var(--green)">✓ QatarEnergy stated</span></li>
+        <li>Qatar North Field East expansion<br><span style="font-size:9px;color:var(--green)">✓ IEA assessed</span><br><a href="https://discoveryalert.com.au/strait-hormuz-lng-supply-loss-qatar-uae-2026-crisis/" target="_blank" class="src-link">discoveryalert.com (IEA source) →</a></li>
+      </ul>
+    </div>
+    <div class="mc mc-high">
+      <div class="mc-lbl">🟠 High — Months</div>
+      <div class="mc-time">2 – 12 เดือน</div>
+      <ul class="mc-items">
+        <li>Kuwait refineries + KPC<br><span style="font-size:9px;color:var(--amber)">~ Est. (kinetic + admin damage + EPC)</span></li>
+        <li>Bahrain Sitra/Bapco<br><span style="font-size:9px;color:var(--amber)">~ Est. (storage tank fire precedent)</span></li>
+        <li>UAE Ruwais + Fujairah<br><span style="font-size:9px;color:var(--amber)">~ Est. (drone debris, strong EPC)</span></li>
+        <li>Saudi SATORP + Riyadh<br><span style="font-size:9px;color:var(--amber)">~ Est. (processing train damage)</span></li>
+        <li>Japan refineries (feedstock)<br><span style="font-size:9px;color:var(--amber)">~ Est. (SPR buffer + rerouting)</span></li>
+        <li>Singapore petrochem chain<br><span style="font-size:9px;color:var(--amber)">~ Est. (cascade FM, flexible sourcing)</span></li>
+      </ul>
+    </div>
+    <div class="mc mc-mod">
+      <div class="mc-lbl">🔵 Moderate — Hormuz-Dependent</div>
+      <div class="mc-time">2 – 8 สัปดาห์<br><span style="font-size:10px;font-weight:400">หลัง Hormuz เปิด</span></div>
+      <ul class="mc-items">
+        <li>Iraq southern fields (Rumaila, WQ, Majnoon, Zubair)<br><span style="font-size:9px;color:var(--amber)">~ Est. — IEA ยืนยัน "storage full" เป็นสาเหตุ</span><br><a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank" class="src-link">iea.org OMR →</a></li>
+        <li>Qatar condensate (post-Hormuz)<br><span style="font-size:9px;color:var(--amber)">~ Est.</span></li>
+        <li>Kuwait production (non-refinery)<br><span style="font-size:9px;color:var(--amber)">~ Est.</span></li>
+        <li>Saudi offshore groups (precautionary)<br><span style="font-size:9px;color:var(--amber)">~ Est.</span></li>
+      </ul>
+    </div>
+    <div class="mc mc-rest">
+      <div class="mc-lbl">✅ Restored / Minor</div>
+      <div class="mc-time">Already Back</div>
+      <ul class="mc-items">
+        <li>Manifa ✅ Apr 12<br><a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com →</a></li>
+        <li>Ras Tanura ✅ Mar 13<br><a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com →</a></li>
+        <li>East-West Pipeline ✅ Apr 12<br><a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com →</a></li>
+        <li>Saudi Shaybah (no damage)<br><a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank" class="src-link">insurancejournal.com →</a></li>
+        <li>Thai Oil Sriracha (102%)<br><span style="font-size:9px;color:var(--blue)">📄 PDF stated</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FOOTER SOURCES -->
+  <div class="report-footer">
+    <div class="footer-title">📚 All Sources Referenced in This Report</div>
+    <div class="source-grid">
+      <div class="source-card">
+        <div class="source-card-title">IEA — Primary Macro Data</div>
+        <div class="source-card-links">
+          <a href="https://www.iea.org/reports/oil-market-report-april-2026" target="_blank">iea.org — Oil Market Report April 2026</a>
+        </div>
+      </div>
+      <div class="source-card">
+        <div class="source-card-title">Rystad Energy — Repair Cost & EPC Analysis</div>
+        <div class="source-card-links">
+          <a href="https://www.rystadenergy.com/news/middle-east-conflict-rebuild-energy-cost" target="_blank">rystadenergy.com — "$25B repair bill" (Mar 25, 2026)</a>
+          <a href="https://jpt.spe.org/25-billion-in-middle-east-war-damage-to-disrupt-energy-supply-chains-for-years" target="_blank">jpt.spe.org — SPE/JPT Rystad supply chain analysis</a>
+        </div>
+      </div>
+      <div class="source-card">
+        <div class="source-card-title">QatarEnergy / LNG Recovery</div>
+        <div class="source-card-links">
+          <a href="https://www.bloomberg.com/news/articles/2026-03-19/iran-strike-damages-17-of-qatar-lng-for-3-5-years-reuters-says" target="_blank">bloomberg.com — CEO "3-5 years" (Mar 19)</a>
+          <a href="https://naturalgasintel.com/news/qatarenergy-says-damage-at-lng-facilities-could-take-years-to-repair-upending-supply-outlook/" target="_blank">naturalgasintel.com — CEO to Reuters</a>
+          <a href="https://www.thenationalnews.com/business/energy/2026/04/09/months-expected-until-qatars-ras-laffan-lng-site-resumes-full-operations/" target="_blank">thenationalnews.com — Wood Mackenzie analysis</a>
+          <a href="https://www.aljazeera.com/news/2026/3/24/qatarenergy-declares-force-majeure-on-some-lng-contracts" target="_blank">aljazeera.com — Force majeure declaration</a>
+          <a href="https://discoveryalert.com.au/strait-hormuz-lng-supply-loss-qatar-uae-2026-crisis/" target="_blank">discoveryalert.com — IEA 120 bcm analysis</a>
+        </div>
+      </div>
+      <div class="source-card">
+        <div class="source-card-title">Bloomberg / Insurance Journal — Facility Status</div>
+        <div class="source-card-links">
+          <a href="https://www.insurancejournal.com/news/international/2026/04/07/864740.htm" target="_blank">insurancejournal.com — ME energy infrastructure list</a>
+        </div>
+      </div>
+      <div class="source-card">
+        <div class="source-card-title">Current Situation — Hormuz & Ceasefire</div>
+        <div class="source-card-links">
+          <a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" target="_blank">wikipedia.org — 2026 Strait of Hormuz crisis</a>
+          <a href="https://en.wikipedia.org/wiki/2026_Iran_war_ceasefire" target="_blank">wikipedia.org — 2026 Iran war ceasefire</a>
+          <a href="https://en.wikipedia.org/wiki/2026_Iran_war_fuel_crisis" target="_blank">wikipedia.org — 2026 Iran war fuel crisis</a>
+          <a href="https://www.cbsnews.com/live-updates/iran-war-trump-strait-of-hormuz-iranian-offer-ceasefire-oil-gas-prices/" target="_blank">cbsnews.com — Live updates (Apr 29-30)</a>
+          <a href="https://www.aljazeera.com/news/2026/4/28/whats-in-irans-latest-proposal-and-how-has-the-us-responded" target="_blank">aljazeera.com — Iran latest proposal (Apr 28)</a>
+        </div>
+      </div>
+      <div class="source-card">
+        <div class="source-card-title">Policy / Diplomatic Context</div>
+        <div class="source-card-links">
+          <a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10636/" target="_blank">commonslibrary.parliament.uk — Hormuz reopening briefing</a>
+          <a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10637/" target="_blank">commonslibrary.parliament.uk — US-Iran ceasefire &amp; nuclear talks</a>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <strong>Transparency Note:</strong> Recovery times marked <span style="color:var(--green)">✓ SOURCED</span> มาจากการยืนยันโดย named sources / analyst firms โดยตรง · Recovery times marked <span style="color:var(--amber)">~ ESTIMATED</span> ใช้ (1) damage type classification จาก PDF, (2) historical precedent จาก similar incidents, (3) Rystad EPC capability framework, (4) physical engineering logic เกี่ยวกับ equipment lead times — ไม่ได้มาจาก source ที่ quote ตรงๆ · ข้อมูล Facility name, volume, disruption date, status brief ทั้งหมดมาจาก AltView Tally PDF (27 Apr 2026) ที่ผู้ใช้ส่งมา · Prepared for PTTNGD Hedging Committee internal use only.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
